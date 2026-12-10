@@ -1,0 +1,114 @@
+{
+ "doctype": "DocType",
+ "name": "GST Revision Settings",
+ "module": "GST Revision",
+ "issingle": 1,
+ "engine": "InnoDB",
+ "creation": "2026-12-10 00:00:00.000000",
+ "modified": "2026-12-10 01:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "enabled",
+  "auto_recalculate_on_draft",
+  "place_of_supply_basis",
+  "column_break_1",
+  "allow_revise_submitted",
+  "revise_role",
+  "revise_within_days",
+  "allow_revise_with_irn",
+  "section_templates",
+  "template_map"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_recalculate_on_draft",
+   "fieldtype": "Check",
+   "label": "Auto-recalculate GST on Draft Invoices",
+   "default": "1",
+   "description": "On every save of a draft Sales Invoice, switch between CGST+SGST and IGST based on the place of supply."
+  },
+  {
+   "fieldname": "place_of_supply_basis",
+   "fieldtype": "Select",
+   "label": "Place of Supply Based On",
+   "options": "Shipping Address\nBilling Address",
+   "default": "Shipping Address",
+   "description": "Shipping Address falls back to Billing Address when blank."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_revise_submitted",
+   "fieldtype": "Check",
+   "label": "Allow Revising Submitted Invoices (Same Invoice No.)",
+   "default": "1",
+   "description": "Updates the invoice in place and reposts its accounting entries. Every change is saved in Version history with a reason."
+  },
+  {
+   "fieldname": "revise_role",
+   "fieldtype": "Link",
+   "options": "Role",
+   "label": "Role Allowed to Revise",
+   "default": "Accounts Manager"
+  },
+  {
+   "fieldname": "revise_within_days",
+   "fieldtype": "Int",
+   "label": "Allow Revising Within (Days)",
+   "default": "0",
+   "description": "0 = no limit. Tip: keep this inside your GSTR-1 filing window."
+  },
+  {
+   "fieldname": "allow_revise_with_irn",
+   "fieldtype": "Check",
+   "label": "Allow Revising Invoices with an Active e-Invoice (IRN)",
+   "default": "0",
+   "description": "The IRP e-Invoice is NOT changed. ERPNext and the IRP / GSTR-1 will show different values until you correct GSTR-1 / GSTR-1A yourself."
+  },
+  {
+   "fieldname": "section_templates",
+   "fieldtype": "Section Break",
+   "label": "Tax Templates per Company"
+  },
+  {
+   "fieldname": "template_map",
+   "fieldtype": "Table",
+   "label": "Templates",
+   "options": "GST Tax Template Map"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
